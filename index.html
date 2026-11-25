@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b1018">
+<title>Asfalto Carioca</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas id="tela"></canvas>
+
+<div id="carga"><div><h1>Asfalto<br>Carioca</h1><div class="onda"></div><p id="cargaT">Abrindo o mapa</p><div class="barra"><i id="cargaB"></i></div></div></div>
+
+<div id="hud" class="oculto">
+  <div id="local"><b id="rua"></b><span id="bairro"></span></div>
+  <div id="carteira"><b id="grana"></b><span id="rep"></span><div class="barra"><i id="repb"></i></div><span id="hora"></span></div>
+  <div id="procurado"></div>
+  <canvas id="mini"></canvas>
+  <div id="painelVel"><canvas id="conta"></canvas><div class="num"><span id="marcha">N</span><b id="vel">0</b><small>km/h</small></div><div id="nitro"><i></i></div></div>
+  <div id="corrida"></div>
+  <div id="driftP"></div>
+  <div id="dica"></div>
+</div>
+<div id="avisos"></div>
+<div id="centro"></div>
+
+<div id="toque">
+  <div class="esq"><button data-k="esq" aria-label="Esquerda">‹</button><button data-k="dir" aria-label="Direita">›</button></div>
+  <div class="dirr"><button data-k="nitro" class="pq">Nitro</button><button data-k="mao" class="pq">Mão</button><button data-k="freio" class="gr">Freio</button><button data-k="acel" class="gr ac">Acelera</button></div>
+  <div class="cima"><button data-a="pausa">Pausa</button><button data-a="mapa">Mapa</button><button data-a="cam">Câmera</button><button data-a="reset">Voltar à pista</button></div>
+</div>
+
+<section id="menu" class="tela">
+  <div class="menuE">
+    <h1>Asfalto<br>Carioca</h1><div class="onda"></div>
+    <p class="lema">O Rio de Janeiro em escala real. Escolha o carro e acelere.</p>
+    <nav><button id="bJogar" class="pri">Rodar pela cidade</button><button id="bCorridas">Corridas</button><button id="bOficina">Oficina</button><button id="bMapa">Mapa da cidade</button><button id="bOpcoes">Opções</button><button id="bAjuda">Controles</button></nav>
+  </div>
+  <p class="cred">Mapa © colaboradores do OpenStreetMap (ODbL) · prédios Overture Maps · relevo LiDAR 2019 Prefeitura do Rio/IPP e SRTM (Terrain Tiles) · ortofoto 2024 IPP/Prefeitura do Rio · Sentinel-2 cloudless 2016, EOX (CC BY 4.0) · materiais e céus Poly Haven e ambientCG (CC0) · modelos 3D CC BY: ver CREDITOS.md. Marcas e nomes de carros pertencem às fabricantes; jogo independente.</p>
+</section>
+
+<section id="escolha" class="tela"><div class="caixa larga"><h2>Seu primeiro carro</h2><p>Escolha o carro para começar. Os outros modelos você compra com o dinheiro das corridas.</p><div id="inis"></div></div></section>
+<section id="listaC" class="tela"><div class="caixa larga"><header><h2>Corridas</h2><button class="x" data-fecha>Fechar</button></header><div id="evs"></div></div></section>
+<section id="opcoes" class="tela"><div class="caixa"><header><h2>Opções</h2><button class="x" data-fecha>Fechar</button></header><div id="opts"></div></div></section>
+<section id="ajuda" class="tela"><div class="caixa"><header><h2>Controles</h2><button class="x" data-fecha>Fechar</button></header><dl>
+<dt>W A S D ou setas</dt><dd>Acelerar, frear e virar</dd><dt>Espaço</dt><dd>Freio de mão (drift)</dd><dt>Shift</dt><dd>Nitro</dd><dt>Q / E</dt><dd>Reduzir e subir marcha (câmbio manual)</dd><dt>C</dt><dd>Trocar câmera</dd><dt>B</dt><dd>Olhar para trás</dd><dt>M</dt><dd>Mapa</dd><dt>R</dt><dd>Voltar à pista</dd><dt>Enter</dt><dd>Entrar na oficina ou na corrida do local</dd><dt>H</dt><dd>Buzina</dd><dt>T</dt><dd>Avançar o horário</dd><dt>N</dt><dd>Ligar ou parar a chuva</dd><dt>P</dt><dd>Foto em 4K</dd><dt>Esc</dt><dd>Pausa</dd><dt>Controle</dt><dd>Gatilhos, analógico, A = mão, X = nitro, Y = câmera</dd></dl></div></section>
+<section id="pausa" class="tela"><div class="caixa est"><h2>Pausa</h2><nav><button id="pVolta" class="pri">Continuar</button><button id="pMapa">Mapa</button><button id="pCorr">Corridas</button><button id="pOfi">Oficina</button><button id="pOpc">Opções</button><button id="pAju">Controles</button><button id="pSai">Sair da corrida</button><button id="pMenu">Menu principal</button></nav></div></section>
+<section id="mapa" class="tela"><canvas id="mapaCv"></canvas><header><h2>Rio de Janeiro</h2><span class="esc">barra = <b id="escala"></b></span><button id="mEu">Onde estou</button><button class="x" data-fecha>Fechar</button></header><div id="fichaMapa"></div></section>
+<section id="resultado" class="tela"><div class="caixa est" id="resCx"></div></section>
+
+<section id="oficina"><div class="topo"><div id="ofNome"></div><div class="idx"><small>Índice</small><b id="ofIdx"></b></div><div id="ofGrana"></div><button id="ofSair">Sair da oficina</button></div>
+  <div class="painel"><div id="abasOf"><button data-a="carros">Carros</button><button data-a="pecas">Peças</button><button data-a="visual">Visual</button><button data-a="pintura">Pintura</button><button data-a="adesivos">Adesivos</button><button data-a="ajuste">Ajuste</button></div><div id="ofBarras"></div><div id="ofLista"></div><button id="ofAplicar"></button></div>
+</section>
+<script src="jogo.js"></script>
+</body>
+</html>
