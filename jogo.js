@@ -4088,7 +4088,7 @@ void RE_Direct_Veg(const in IncidentLight dl,const in vec3 gp,const in vec3 gn,c
   float nl=dot(gn,dl.direction),w=.22*vgTr,d=saturate((nl+w)/((1.+w)*(1.+w))),dentro=mix(.34,1.,smoothstep(.25,.75,vgAo));
   float ct=saturate(dot(gv,-dl.direction)),tras=vgTr*(.30*saturate(-nl*.8+.25)+1.15*ct*ct*ct*smoothstep(-.9,.35,-nl));
   vec3 dif=m.diffuseColor*RECIPROCAL_PI;
-  rl.directDiffuse+=dl.color*dentro*(dif*d+dif*vec3(1.35,1.45,.42)*tras);
+  vec3 difV=mix(vec3(dot(dif,vec3(.3,.55,.15))),dif,.72);rl.directDiffuse+=dl.color*dentro*(difV*d*.80+difV*vec3(1.08,1.16,.55)*min(tras,.42)*.75);
   vec3 h=normalize(dl.direction+gv);float nh=saturate(dot(gn,h));
   rl.directDiffuse+=dl.color*dentro*saturate(nl)*(pow(nh,16.)*.030+pow(1.-saturate(dot(gn,gv)),4.)*.006)*vgBr;
 }
