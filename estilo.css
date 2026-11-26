@@ -78,3 +78,6 @@ body.toque #mini{width:118px;height:118px;left:calc(16px + env(safe-area-inset-l
 body.toque #mini{width:120px;height:120px}body.toque #painelVel{width:124px;top:70px}body.toque #conta{display:block;width:124px;height:124px}body.toque #corrida{top:204px}body.toque #corrida .pos{font-size:38px}
 @media (orientation:portrait){body.toque #mini{top:64px}body.toque #painelVel{top:62px}body.toque #corrida{top:196px}}
 @media (max-height:480px) and (orientation:landscape){body.toque #mini{width:104px;height:104px;top:58px}body.toque #painelVel{width:108px;top:56px}body.toque #conta{width:108px;height:108px}body.toque #corrida{top:60px;right:calc(140px + env(safe-area-inset-right))}body.toque #corrida .l{display:none}}
+
+#hora{display:block;margin:6px 0 0!important;font-size:14px!important;opacity:1!important;letter-spacing:.02em}#hora b{display:inline!important;font-size:19px!important;font-variant-numeric:tabular-nums;margin-right:4px}body.toque #hora b{font-size:16px!important}
+body.toque #hora{white-space:nowrap;font-size:12px!important}body.toque #painelVel{top:104px!important}body.toque #carteira{min-width:0}
